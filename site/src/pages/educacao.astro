@@ -396,6 +396,7 @@ const jsonLd = [
     const next = document.querySelector<HTMLElement>("[data-next]");
     window.addEventListener("message", (e) => {
       if (e.origin !== "https://tally.so" || typeof e.data !== "string" || !e.data.includes("Tally.FormSubmitted")) return;
+      window.dispatchEvent(new CustomEvent('avanti:metric',{detail:'tally_enviado'}));
       if (next) { next.hidden = false; next.scrollIntoView({ behavior: "smooth", block: "center" }); }
     });
   }

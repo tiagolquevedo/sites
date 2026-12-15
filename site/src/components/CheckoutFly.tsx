@@ -141,6 +141,7 @@ export default function CheckoutFly({ href, theme = "light", height = 210, label
     const url = target();
     const leave = () => window.location.assign(url);
     if (going.current) return leave(); // segundo toque pula a animação
+    window.dispatchEvent(new CustomEvent('avanti:metric',{detail:'checkout'}));
     going.current = true;
     // Qualquer toque depois da decolagem pula a espera.
     later(() => {
